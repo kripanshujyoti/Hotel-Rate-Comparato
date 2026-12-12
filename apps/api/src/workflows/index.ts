@@ -1,0 +1,1 @@
+export { hotelComparisonWorkflow } from './hotelComparisonWorkflow';

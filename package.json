@@ -1,0 +1,43 @@
+{
+  "name": "staysmart",
+  "version": "0.1.0",
+  "private": true,
+  "description": "StaySmart \u2013 Intelligent Hotel Rate Comparator",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@staysmart/web",
+    "dev:api": "npm run dev --workspace=@staysmart/api",
+    "dev:worker": "npm run dev:worker --workspace=@staysmart/api",
+    "build": "npm run build --workspace=@staysmart/shared && npm run build --workspace=@staysmart/api && npm run build --workspace=@staysmart/web",
+    "build:shared": "npm run build --workspace=@staysmart/shared",
+    "build:api": "npm run build --workspace=@staysmart/api",
+    "build:web": "npm run build --workspace=@staysmart/web",
+    "test": "npm run test --workspaces --if-present",
+    "test:unit": "npm run test:unit --workspace=@staysmart/api && npm run test --workspace=@staysmart/web",
+    "test:temporal": "npm run test:temporal --workspace=@staysmart/api",
+    "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,css}\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/jest": "^29.5.14",
+    "eslint": "^9.20.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "jest": "^29.7.0",
+    "prettier": "^3.5.1",
+    "ts-jest": "^29.2.6",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
